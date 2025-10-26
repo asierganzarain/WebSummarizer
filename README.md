@@ -1,150 +1,143 @@
 <img src="src/assets/img/icon-128.png" width="64"/>
 
-# Chrome Extension (MV3) Boilerplate with React 18 and Webpack 5
+# WebSummarizer
 
-[![npm](https://img.shields.io/npm/v/chrome-extension-boilerplate-react)](https://www.npmjs.com/package/chrome-extension-boilerplate-react)
-[![npm-download](https://img.shields.io/npm/dw/chrome-extension-boilerplate-react)](https://www.npmjs.com/package/chrome-extension-boilerplate-react)
-[![npm](https://img.shields.io/npm/dm/chrome-extension-boilerplate-react)](https://www.npmjs.com/package/chrome-extension-boilerplate-react)
-
-## Announcements
-
-- Recently updated from **[React](https://reactjs.org)** ~~17~~ to **18**!
-- **_This boilerplate adopts [Manifest V3](https://developer.chrome.com/docs/extensions/mv3/intro/mv3-overview/)!_**
-  - For V2 users, please check out the [manifest-v2](https://github.com/lxieyang/chrome-extension-boilerplate-react/tree/manifest-v2) branch, or use version [3.x](https://www.npmjs.com/package/chrome-extension-boilerplate-react/v/3.3.0).
-  - Check out the [Manifest V3 Migration Guide](https://developer.chrome.com/docs/extensions/mv3/intro/mv3-migration/).
-- Recently added [devtools](https://developer.chrome.com/docs/extensions/mv3/devtools/) Support! Thanks [GeekaholicLin](https://github.com/lxieyang/chrome-extension-boilerplate-react/issues/17)!
-- Recently updated from **[Webpack Dev Server](https://webpack.js.org/configuration/dev-server/)** ~~3.x~~ to **4.x** and **[Webpack](https://webpack.js.org/)** ~~4~~ to **5**!
-- Recently added [TypeScript](https://www.typescriptlang.org/) Support!
+A Chrome extension that uses GPT-4o-mini to summarize any webpage with AI-generated highlights of key features.
 
 ## Features
 
-This is a basic Chrome Extensions boilerplate to help you write modular and modern Javascript code, load CSS easily and [automatic reload the browser on code changes](https://webpack.github.io/docs/webpack-dev-server.html#automatic-refresh).
+- **One-Click Summarization**: Click the "Summarize" button on any webpage to generate an AI-powered summary
+- **Smart Highlights**: Extracts 3-5 key highlights and important features from the page
+- **Powered by GPT-4o-mini**: Uses OpenAI's latest cost-efficient model for accurate summaries
+- **Summary Tracking**: Keeps count of all summaries you've generated
+- **Clean & Minimal UI**: Simple, modern interface that's easy to use
+- **Secure Storage**: API key stored securely using Chrome's sync storage
 
-This boilerplate is updated with:
+## Installation
 
-- [Chrome Extension Manifest V3](https://developer.chrome.com/docs/extensions/mv3/intro/mv3-overview/)
-- [React 18](https://reactjs.org)
-- [Webpack 5](https://webpack.js.org/)
-- [Webpack Dev Server 4](https://webpack.js.org/configuration/dev-server/)
-- [React Refresh](https://www.npmjs.com/package/react-refresh)
-- [react-refresh-webpack-plugin](https://github.com/pmmmwh/react-refresh-webpack-plugin)
-- [eslint-config-react-app](https://www.npmjs.com/package/eslint-config-react-app)
-- [Prettier](https://prettier.io/)
-- [TypeScript](https://www.typescriptlang.org/)
+### Prerequisites
 
-This boilerplate is heavily inspired by and adapted from [https://github.com/samuelsimoes/chrome-extension-webpack-boilerplate](https://github.com/samuelsimoes/chrome-extension-webpack-boilerplate), with additional support for React 18 features, Webpack 5, and Webpack Dev Server 4.
+- [Node.js](https://nodejs.org/) version >= **18**
+- OpenAI API Key ([Get one here](https://platform.openai.com/api-keys))
 
-Please open up an issue to nudge me to keep the npm packages up-to-date. FYI, it takes time to make different packages with different versions work together nicely.
+### Setup Instructions
 
-## Installing and Running
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd webpage-summarizer
+   ```
 
-### Procedures:
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-1. Check if your [Node.js](https://nodejs.org/) version is >= **18**.
-2. Clone this repository.
-3. Change the package's `name`, `description`, and `repository` fields in `package.json`.
-4. Change the name of your extension on `src/manifest.json`.
-5. Run `npm install` to install the dependencies.
-6. Run `npm start`
-7. Load your extension on Chrome following:
-   1. Access `chrome://extensions/`
-   2. Check `Developer mode`
-   3. Click on `Load unpacked extension`
-   4. Select the `build` folder.
-8. Happy hacking.
+3. **Build the extension**
+   ```bash
+   npm run build
+   ```
+   For development with hot-reload:
+   ```bash
+   npm start
+   ```
 
-## Structure
+4. **Load the extension in Chrome**
+   - Open Chrome and navigate to `chrome://extensions/`
+   - Enable **Developer mode** (toggle in the top right)
+   - Click **Load unpacked**
+   - Select the `build` folder from this project
 
-All your extension's code must be placed in the `src` folder.
+5. **Configure your API key**
+   - Click the extension icon in Chrome
+   - Click "Set API Key"
+   - Enter your OpenAI API key
+   - Click "Save"
 
-The boilerplate is already prepared to have a popup, an options page, a background page, and a new tab page (which replaces the new tab page of your browser). But feel free to customize these.
+## Usage
 
-## TypeScript
+1. **Navigate to any webpage** you want to summarize
+2. **Click the "Summarize" button** that appears in the top-left corner of the page
+3. **Wait for processing** - the button will show "Summarizing..."
+4. **View your summary** - click the extension icon to see:
+   - A concise 2-3 sentence summary
+   - 3-5 key highlights about the page
+   - The page title and URL
+   - Your total summary count
 
-This boilerplate now supports TypeScript! The `Options` Page is implemented using TypeScript. Please refer to `src/pages/Options/` for example usages.
+## Architecture
 
-## Webpack auto-reload and HRM
+Built with modern web technologies:
 
-To make your workflow much more efficient this boilerplate uses the [webpack server](https://webpack.github.io/docs/webpack-dev-server.html) to development (started with `npm start`) with auto reload feature that reloads the browser automatically every time that you save some file in your editor.
+- **React 18**: UI components and state management
+- **Chrome Extension Manifest V3**: Latest extension platform
+- **Webpack 5**: Module bundling and hot-reload
+- **OpenAI GPT-4o-mini**: AI-powered content analysis
+- **Chrome Storage API**: Secure data persistence
 
-You can run the dev mode on other port if you want. Just specify the env var `port` like this:
-
-```
-$ PORT=6002 npm run start
-```
-
-## Content Scripts
-
-Although this boilerplate uses the webpack dev server, it's also prepared to write all your bundles files on the disk at every code change, so you can point, on your extension manifest, to your bundles that you want to use as [content scripts](https://developer.chrome.com/extensions/content_scripts), but you need to exclude these entry points from hot reloading [(why?)](https://github.com/samuelsimoes/chrome-extension-webpack-boilerplate/issues/4#issuecomment-261788690). To do so you need to expose which entry points are content scripts on the `webpack.config.js` using the `chromeExtensionBoilerplate -> notHotReload` config. Look the example below.
-
-Let's say that you want use the `myContentScript` entry point as content script, so on your `webpack.config.js` you will configure the entry point and exclude it from hot reloading, like this:
-
-```js
-{
-  …
-  entry: {
-    myContentScript: "./src/js/myContentScript.js"
-  },
-  chromeExtensionBoilerplate: {
-    notHotReload: ["myContentScript"]
-  }
-  …
-}
-```
-
-and on your `src/manifest.json`:
-
-```json
-{
-  "content_scripts": [
-    {
-      "matches": ["https://www.google.com/*"],
-      "js": ["myContentScript.bundle.js"]
-    }
-  ]
-}
-```
-
-## Intelligent Code Completion
-
-Thanks to [@hudidit](https://github.com/lxieyang/chrome-extension-boilerplate-react/issues/4)'s kind suggestions, this boilerplate supports chrome-specific intelligent code completion using [@types/chrome](https://www.npmjs.com/package/@types/chrome).
-
-## Packing
-
-After the development of your extension run the command
+### Project Structure
 
 ```
-$ NODE_ENV=production npm run build
+src/
+├── pages/
+│   ├── Background/    # Service worker for API calls
+│   ├── Content/       # Injected script for Summarize button
+│   └── Popup/         # Extension popup UI
+├── assets/
+│   └── img/          # Extension icons
+└── manifest.json     # Extension configuration
 ```
 
-Now, the content of `build` folder will be the extension ready to be submitted to the Chrome Web Store. Just take a look at the [official guide](https://developer.chrome.com/webstore/publish) to more infos about publishing.
+## Development
 
-## Secrets
+### Available Scripts
 
-If you are developing an extension that talks with some API you probably are using different keys for testing and production. Is a good practice you not commit your secret keys and expose to anyone that have access to the repository.
+- `npm start` - Start development server with hot-reload
+- `npm run build` - Build production version
+- `npm run prettier` - Format code with Prettier
 
-To this task this boilerplate import the file `./secrets.<THE-NODE_ENV>.js` on your modules through the module named as `secrets`, so you can do things like this:
+### Making Changes
 
-_./secrets.development.js_
+1. Edit files in the `src/` directory
+2. Changes will auto-reload in development mode
+3. For manifest changes, reload the extension manually
 
-```js
-export default { key: '123' };
-```
+## Privacy & Security
 
-_./src/popup.js_
+- Your OpenAI API key is stored locally using Chrome's sync storage
+- No data is sent to any servers except OpenAI's API
+- Page content is limited to first 5000 characters for processing
+- API key is never exposed in the UI
 
-```js
-import secrets from 'secrets';
-ApiCall({ key: secrets.key });
-```
+## Cost Considerations
 
-:point_right: The files with name `secrets.*.js` already are ignored on the repository.
+GPT-4o-mini is extremely cost-efficient:
+- Approximately $0.00015 per summary (assuming ~1000 tokens)
+- 100 summaries cost roughly $0.015
+- Much cheaper than other GPT models while maintaining quality
 
-## Resources:
+## Troubleshooting
 
-- [Webpack documentation](https://webpack.js.org/concepts/)
-- [Chrome Extension documentation](https://developer.chrome.com/extensions/getstarted)
+**"API key not configured" error**
+- Make sure you've entered your OpenAI API key in the extension popup
 
----
+**"Invalid API key" error**
+- Verify your API key is correct at [OpenAI Platform](https://platform.openai.com/api-keys)
+- Ensure your OpenAI account has billing enabled
 
-Michael Xieyang Liu | [Website](https://lxieyang.github.io)
+**Button not appearing on page**
+- Refresh the page after installing/updating the extension
+- Check that the extension is enabled in `chrome://extensions/`
+
+**Summary not generating**
+- Check your internet connection
+- Verify you have sufficient OpenAI API credits
+- Try again - the extension has automatic retry logic
+
+## License
+
+MIT
+
+## Credits
+
+Built on [chrome-extension-boilerplate-react](https://github.com/lxieyang/chrome-extension-boilerplate-react)
